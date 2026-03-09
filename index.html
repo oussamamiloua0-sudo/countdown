@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0f;
+      color: #e2e8f0;
+      font-family: 'Georgia', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #4a5568;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .number {
+      font-size: 96px;
+      font-weight: normal;
+      color: #f1f5f9;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .unit {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .target {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #334155;
+      margin-top: 24px;
+    }
+
+    .done {
+      font-size: 18px;
+      color: #93c5fd;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="label">First Exam</div>
+    <div id="number" class="number">—</div>
+    <div id="unit" class="unit">days remaining</div>
+    <div class="target">March 24, 2026</div>
+  </div>
+
+  <script>
+    function update() {
+      const target = new Date('2026-03-24T00:00:00');
+      const now = new Date();
+      const diff = target - now;
+
+      const numberEl = document.getElementById('number');
+      const unitEl = document.getElementById('unit');
+
+      if (diff <= 0) {
+        numberEl.textContent = '0';
+        unitEl.textContent = 'exam day';
+        return;
+      }
+
+      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      numberEl.textContent = days;
+      unitEl.textContent = days === 1 ? 'day remaining' : 'days remaining';
+    }
+
+    update();
+    setInterval(update, 60000);
+  </script>
+</body>
+</html>
